@@ -65,7 +65,8 @@ class RoomAnalytics:
         if len(history) < 3:
             return Trend.STABLE
         recent = [m.value for m in history[-5:]]
-        older = [m.value for m in history[-10:-5]] if len(history) >= 10 else history[:len(history)-5]
+        older = ([m.value for m in history[-10:-5]] if len(history) >= 10
+                  else [m.value for m in history[:-5]])
         if not older:
             return Trend.STABLE
         recent_avg = sum(recent) / len(recent)
